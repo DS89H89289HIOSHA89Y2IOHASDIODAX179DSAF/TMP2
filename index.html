@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>選務人員報名表</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+
+<div class="container mt-5 mb-5">
+  <h2 class="text-center mb-4 py-3 bg-primary text-white rounded">選務人員報名表</h2>
+
+  <form class="card p-4 shadow-sm" id="signupForm" style="background:#fff;">
+
+    <!-- 基本資料 -->
+    <div class="mb-4 p-3 border rounded" style="background:#e9f5ff;">
+      <h5 class="mb-3" style="color:#0d6efd;">基本資料</h5>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label text-primary">姓名 <span style="color:red;">*</span></label>
+          <input type="text" class="form-control" name="name" required />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label text-primary">身分證統號 <span style="color:red;">*</span></label>
+          <input type="text" class="form-control" id="idNumber" name="idNumber" required />
+          <div class="text-danger small mt-1" id="idError"></div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label text-primary">出生年月日 <span style="color:red;">*</span></label>
+          <input type="date" class="form-control" id="birthDate" name="birthDate" required />
+          <div class="form-text" id="rocDateDisplay"></div>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label text-primary">性別</label>
+          <select class="form-select" name="gender">
+            <option value="">請選擇</option>
+            <option>男</option>
+            <option>女</option>
+          </select>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label text-primary">本職機關(服務機關，須符合行政院機關名稱, 最長50字)</label>
+          <input type="text" class="form-control" name="org" maxlength="50" />
+        </div>
+        <div class="col-md-5">
+          <label class="form-label text-primary">本職職稱(現職)</label>
+          <input type="text" class="form-control" name="title" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 戶籍地址 -->
+    <div class="mb-4 p-3 border rounded" style="background:#fff7e6;">
+      <h5 class="mb-3" style="color:#d48806;">戶籍地址</h5>
+      <div class="row g-3">
+        <div class="col-md-2">
+          <label class="form-label" style="color:#d48806;">戶籍地址(縣市) <span style="color:red;">*</span></label>
+          <select id="reg_city" name="reg_city" class="form-select" required>
+            <option value="">請選擇縣市</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label" style="color:#d48806;">戶籍地址(鄉鎮市區) <span style="color:red;">*</span></label>
+          <select id="reg_town" name="reg_town" class="form-select" required>
+            <option value="">請選擇鄉鎮市區</option>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <label class="form-label" style="color:#d48806;">戶籍地址(里) <span style="color:red;">*</span></label>
+          <select id="reg_li" name="reg_li" class="form-select" required>
+            <option value="">請先選擇鄉鎮市區</option>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <label class="form-label" style="color:#d48806;">戶籍地址(鄰) <span style="color:red;">*</span></label>
+          <select id="reg_neighbor" name="reg_neighbor" class="form-select" required>
+            <option value="">請先選擇里</option>
+          </select>
+        </div>
+
+        <div class="col-md-9">
+          <label class="form-label" style="color:#d48806;">戶籍地址(路) <span style="color:red;">*</span></label>
+          <input type="text" class="form-control" id="reg_road" name="reg_road" required />
+        </div>
+      </div>
+    </div>
+
+    <!-- 通訊地址 -->
+    <div class="mb-4 p-3 border rounded" style="background:#e6f7ff;">
+      <h5 class="mb-3 d-flex align-items-center" style="color:#1890ff;">
+        通訊地址
+        <div class="form-check ms-3">
+          <input class="form-check-input" type="checkbox" id="chk_same_address" />
+          <label class="form-check-label" for="chk_same_address">與戶籍地址相同</label>
+        </div>
+      </h5>
+      <div class="row g-3">
+        <div class="col-md-2">
+          <label class="form-label" style="color:#1890ff;">通訊地址(縣市)</label>
+          <select id="mail_city" name="mail_city" class="form-select">
+            <option value="">請選擇縣市</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" style="color:#1890ff;">通訊地址(鄉鎮市區)</label>
+          <select id="mail_town" name="mail_town" class="form-select">
+            <option value="">請選擇鄉鎮市區</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" style="color:#1890ff;">通訊地址(里)</label>
+          <select id="mail_li" name="mail_li" class="form-select">
+            <option value="">請先選擇鄉鎮市區</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" style="color:#1890ff;">通訊地址(鄰)</label>
+          <select id="mail_neighbor" name="mail_neighbor" class="form-select">
+            <option value="">請先選擇里</option>
+          </select>
+        </div>
+        <div class="col-md-9">
+          <label class="form-label" style="color:#1890ff;">通訊地址(路)</label>
+          <input type="text" class="form-control" id="mail_road" name="mail_road" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 投票所相關 -->
+    <div class="mb-4 p-3 border rounded" style="background:#fff0f6;">
+      <h5 class="mb-3" style="color:#cf1322;">投票所相關</h5>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" style="color:#cf1322;">指定之投票所開票所編號</label>
+          <input type="text" class="form-control" name="station_no" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" style="color:#cf1322;">意願投票所開票所編號</label>
+          <input type="text" class="form-control" name="station_prefer" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" style="color:#cf1322;">未抽中指定之投票所開票所時，是否願意接受選舉委員會另行指定</label>
+          <select class="form-select" name="accept_other">
+            <option value="">請選擇</option>
+            <option>是</option>
+            <option>否</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" style="color:#cf1322;">投開票所職稱</label>
+        <select class="form-select" name="station_title">
+    <option value="">請選擇</option>
+    <option>主任管理員</option>
+    <option>主任監察員</option>
+    <option>管理員</option>
+    <option>監察員</option>
+    <option>警衛人員</option>
+    <option>退出人員</option>
+    <option>預備員</option>
+    <option>備補人員</option>
+    <option>無</option>
+  </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" style="color:#cf1322;">選務經驗</label>
+           <select class="form-select" name="experience">
+    <option value="">請選擇</option>
+    <option>主任管理員</option>
+    <option>主任監察員</option>
+    <option>管理員</option>
+    <option>監察員</option>
+    <option>警衛人員</option>
+    <option>退出人員</option>
+    <option>預備員</option>
+    <option>備補人員</option>
+    <option>無</option>
+  </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" style="color:#cf1322;">本職職等</label>
+        <select class="form-select" name="rank">
+    <option value="">請選擇</option>
+    <option>委任第一職等</option>
+    <option>委任第二職等</option>
+    <option>委任第三職等</option>
+    <option>委任第四職等</option>
+    <option>委任第五職等</option>
+    <option>薦任第六職等</option>
+    <option>薦任第七職等</option>
+    <option>薦任第八職等</option>
+    <option>薦任第九職等</option>
+    <option>簡任第十職等</option>
+    <option>簡任第十一職等</option>
+    <option>簡任第十二職等</option>
+    <option>簡任第十三職等</option>
+    <option>簡任第十四職等</option>
+  </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" style="color:#cf1322;">推薦來源</label>
+        <select class="form-select" name="ref_source">
+    <option value="">請選擇</option>
+    <option>候選人推薦</option>
+    <option>政黨推薦</option>
+    <option>選委會遴選</option>
+  </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" style="color:#cf1322;">推薦政黨</label>
+         <select class="form-select" name="ref_party">
+    <option value="">請選擇</option>
+    <option>無</option>
+    <option>中國國民黨</option>
+    <option>民主進步黨</option>
+    <option>親民黨</option>
+    <option>新黨</option>
+    <option>幸福勞工黨</option>
+    <option>經濟黨</option>
+    <option>時代力量</option>
+    <option>社會民主黨</option>
+    <option>台灣團結聯盟</option>
+    <option>無黨團結聯盟</option>
+    <option>天宙和平統一家庭黨</option>
+    <option>人民民主黨</option>
+    <option>人民最大黨</option>
+    <option>小民參政歐巴桑聯盟</option>
+    <option>工黨</option>
+    <option>中山梅花黨</option>
+    <option>中國天同黨</option>
+    <option>中國民主統一黨</option>
+    <option>中國民主憲政黨</option>
+    <option>中國民眾黨</option>
+    <option>中國全民黨</option>
+    <option>中國老兵統一黨</option>
+    <option>中國和平統一黨</option>
+    <option>中國青年黨</option>
+    <option>中國紅色統一黨</option>
+    <option>中國國安黨</option>
+    <option>中國國家社會主義勞工黨</option>
+    <option>中國婦女民主黨</option>
+    <option>中國庶民黨</option>
+    <option>中國愛國黨</option>
+    <option>中國新洪門黨</option>
+    <option>中華文化共和黨</option>
+    <option>中華文化復興在理黨</option>
+    <option>中華台灣原住民團結黨</option>
+    <option>中華民生經濟改革促進黨</option>
+    <option>中華民族致公黨</option>
+    <option>中華全民均富黨</option>
+    <option>中華安青黨</option>
+    <option>中華赤色聯盟</option>
+    <option>中華建設黨</option>
+    <option>中華家國黨</option>
+    <option>中華健康聯盟</option>
+    <option>中華婦女黨</option>
+    <option>中華統一促進黨</option>
+    <option>中華愛國同心黨</option>
+    <option>中華新住民黨</option>
+    <option>中華照生黨</option>
+    <option>中華道統聯盟黨</option>
+    <option>中華團結聯盟</option>
+    <option>中華聯合黨</option>
+    <option>中道盛國</option>
+    <option>公民黨</option>
+    <option>天一黨</option>
+    <option>世界大同黨</option>
+    <option>世界孫中山梅花聯盟</option>
+    <option>台澎黨</option>
+    <option>台灣人民行動黨</option>
+    <option>台灣工黨</option>
+    <option>台灣民主運動黨</option>
+    <option>台灣民眾黨</option>
+    <option>台灣民意黨</option>
+    <option>台灣君民黨</option>
+    <option>台灣股票黨</option>
+    <option>台灣革命黨</option>
+    <option>台灣動物保護黨</option>
+    <option>台灣基本法連線</option>
+    <option>台灣基進</option>
+    <option>台灣進步黨</option>
+    <option>台灣新民黨</option>
+    <option>台灣新住民黨</option>
+    <option>台灣經濟發展黨</option>
+    <option>台灣維新</option>
+    <option>台灣澎友黨</option>
+    <option>台灣學習黨</option>
+    <option>台灣整復師聯盟工黨</option>
+    <option>司法正義黨</option>
+    <option>左翼聯盟</option>
+    <option>市地公有連線</option>
+    <option>正神名黨</option>
+    <option>正義聯盟</option>
+    <option>正黨</option>
+    <option>全民參政大聯盟</option>
+    <option>全國人民黨</option>
+    <option>共和黨</option>
+    <option>合一行動聯盟</option>
+    <option>自由台灣黨</option>
+    <option>更生黨</option>
+    <option>和合文化黨</option>
+    <option>宗教聯盟</option>
+    <option>虎黨</option>
+    <option>金色力量黨</option>
+    <option>青年陽光黨</option>
+    <option>前進黨</option>
+    <option>客家黨</option>
+    <option>夏潮聯合會</option>
+    <option>孫文主義力行黨</option>
+    <option>家庭基本收入</option>
+    <option>商工統一促進會</option>
+    <option>國家公義運動黨</option>
+    <option>基層聯盟</option>
+    <option>統一聯盟黨</option>
+    <option>勞工黨</option>
+    <option>勞動黨</option>
+    <option>善惡黨</option>
+    <option>喜樂島聯盟</option>
+    <option>尊嚴黨</option>
+    <option>新生黨</option>
+    <option>新華勞動黨</option>
+    <option>道政聯盟</option>
+    <option>對應不到政黨資料</option>
+    <option>綠黨</option>
+    <option>臺灣人民共產黨</option>
+    <option>臺灣民主自治同盟</option>
+    <option>臺灣慧行志工黨</option>
+    <option>臺灣雙語無法黨</option>
+    <option>廣播電訊聯盟黨</option>
+    <option>興中同盟會</option>
+    <option>龍黨</option>
+    <option>聾國黨</option>
+  </select>
+        </div>
+        <div class="col-md-9">
+          <label class="form-label" style="color:#cf1322;">推薦者(最多200字)</label>
+          <input type="text" class="form-control" name="ref_person" maxlength="200" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 選舉人身份及公教 -->
+    <div class="mb-4 p-3 border rounded" style="background:#fffbe6;">
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">選舉人身份別 <span style="color:red;">*</span></label>
+          <select class="form-select" name="voter_type" required>
+    <option value="">請選擇</option>
+    <option>區域選舉人</option>
+    <option>平地原住民</option>
+    <option>山地原住民</option>
+  </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">是否公教人員 <span style="color:red;">*</span></label>
+          <select class="form-select" name="is_public" required>
+            <option value="">請選擇</option>
+            <option>是</option>
+            <option>否</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 聯絡資訊 -->
+    <div class="mb-4 p-3 border rounded" style="background:#f0f5ff;">
+      <h5 class="mb-3" style="color:#2f54eb;">聯絡資訊</h5>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" style="color:#2f54eb;">行動電話</label>
+          <input type="tel" class="form-control" name="mobile" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" style="color:#2f54eb;">電話(公)</label>
+          <input type="tel" class="form-control" name="phone_office" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" style="color:#2f54eb;">電話(宅)</label>
+          <input type="tel" class="form-control" name="phone_home" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 疫苗接種 -->
+    <div class="mb-4 p-3 border rounded" style="background:#e6ffe6;">
+      <h5 class="mb-3" style="color:#389e0d;">疫苗接種狀況</h5>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label" style="color:#389e0d;">已完成三劑(或以上)Covid-19疫苗接種</label>
+          <select class="form-select" name="vaccine">
+            <option value="">請選擇</option>
+            <option>是</option>
+            <option>否</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 備註 -->
+    <div class="mb-4 p-3 border rounded" style="background:#fff0f6;">
+      <h5 class="mb-3" style="color:#c41d7f;">備註</h5>
+      <textarea class="form-control" name="note" maxlength="255" rows="3" placeholder="最多255字"></textarea>
+    </div>
+
+    <hr />
+    <button type="submit" class="btn btn-primary w-100 mt-3">送出報名</button>
+  </form>
+</div>
+
+<script>
+  // 身份證驗證
+  function validateTaiwanID(id) {
+    id = id.toUpperCase();
+    if (!/^[A-Z][12]\d{8}$/.test(id)) return false;
+    const letters = "ABCDEFGHJKLMNPQRSTUVXYWZIO";
+    const letterIndex = letters.indexOf(id[0]) + 10;
+    const nums = [Math.floor(letterIndex / 10), letterIndex % 10];
+    for (let i = 1; i < id.length; i++) nums.push(parseInt(id[i]));
+    const weights = [1, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1];
+    let sum = 0;
+    for (let i = 0; i < weights.length; i++) sum += nums[i] * weights[i];
+    return sum % 10 === 0;
+  }
+
+  document.getElementById("idNumber").addEventListener("blur", function () {
+    const id = this.value.trim();
+    const errorEl = document.getElementById("idError");
+    if (id && !validateTaiwanID(id)) {
+      errorEl.textContent = "身份證號碼格式錯誤或檢查碼不符";
+    } else {
+      errorEl.textContent = "";
+    }
+  });
+
+  // 民國年轉換
+  document.getElementById("birthDate").addEventListener("change", function () {
+    const date = new Date(this.value);
+    const display = document.getElementById("rocDateDisplay");
+    if (!isNaN(date)) {
+      const rocYear = date.getFullYear() - 1911;
+      display.textContent = `民國 ${rocYear} 年 ${date.getMonth() + 1} 月 ${date.getDate()} 日`;
+      display.style.color = "#198754";
+    } else {
+      display.textContent = "";
+    }
+  });
+
+  // 縣市-鄉鎮-里-鄰 資料
+  const addressData = {
+    "新竹市": {
+      "東區": {
+        "里名示例1": ["1鄰", "2鄰"],
+        "里名示例2": []
+      },
+      "北區": {
+        "士林里": [
+          "001鄰", "002鄰", "003鄰", "004鄰", "005鄰", "006鄰", "007鄰",
+          "008鄰", "009鄰", "010鄰", "011鄰", "012鄰", "016鄰", "017鄰",
+          "018鄰", "020鄰", "021鄰", "022鄰", "023鄰", "024鄰", "025鄰",
+          "026鄰", "027鄰"
+        ],
+        "古賢里": ["001鄰", "002鄰"],
+        "武陵里": []
+      },
+      "香山區": {}
+    }
+  };
+
+  // 初始化所有縣市下拉選單
+  const regCitySelect = document.getElementById("reg_city");
+  const mailCitySelect = document.getElementById("mail_city");
+
+  function populateCityOptions() {
+    const cities = Object.keys(addressData);
+    [regCitySelect, mailCitySelect].forEach(select => {
+      select.innerHTML = '<option value="">請選擇縣市</option>';
+      cities.forEach(city => {
+        const opt = document.createElement("option");
+        opt.value = city;
+        opt.textContent = city;
+        select.appendChild(opt);
+      });
+    });
+  }
+
+  // 里選單與鄰選單參考
+  const regTownSelect = document.getElementById("reg_town");
+  const regLiSelect = document.getElementById("reg_li");
+  const regNeighborSelect = document.getElementById("reg_neighbor");
+  const mailTownSelect = document.getElementById("mail_town");
+  const mailLiSelect = document.getElementById("mail_li");
+  const mailNeighborSelect = document.getElementById("mail_neighbor");
+
+  function clearSelect(select) {
+    select.innerHTML = '<option value="">請選擇</option>';
+  }
+
+  // 縣市改變觸發鄉鎮市區更新
+  function onCityChange(citySelect, townSelect, liSelect, neighborSelect) {
+    const city = citySelect.value;
+    clearSelect(townSelect);
+    clearSelect(liSelect);
+    clearSelect(neighborSelect);
+    if (city && addressData[city]) {
+      townSelect.innerHTML = '<option value="">請選擇鄉鎮市區</option>';
+      Object.keys(addressData[city]).forEach(town => {
+        const opt = document.createElement("option");
+        opt.value = town;
+        opt.textContent = town;
+        townSelect.appendChild(opt);
+      });
+    }
+  }
+
+  // 鄉鎮市區改變觸發里更新
+  function onTownChange(citySelect, townSelect, liSelect, neighborSelect) {
+    const city = citySelect.value;
+    const town = townSelect.value;
+    clearSelect(liSelect);
+    clearSelect(neighborSelect);
+    if (city && town && addressData[city] && addressData[city][town]) {
+      liSelect.innerHTML = '<option value="">請選擇里</option>';
+      Object.keys(addressData[city][town]).forEach(li => {
+        const opt = document.createElement("option");
+        opt.value = li;
+        opt.textContent = li;
+        liSelect.appendChild(opt);
+      });
+    }
+  }
+
+  // 里改變觸發鄰更新
+  function onLiChange(citySelect, townSelect, liSelect, neighborSelect) {
+    const city = citySelect.value;
+    const town = townSelect.value;
+    const li = liSelect.value;
+    clearSelect(neighborSelect);
+    if (city && town && li && addressData[city] && addressData[city][town] && addressData[city][town][li]) {
+      neighborSelect.innerHTML = '<option value="">請選擇鄰</option>';
+      addressData[city][town][li].forEach(neighbor => {
+        const opt = document.createElement("option");
+        opt.value = neighbor;
+        opt.textContent = neighbor;
+        neighborSelect.appendChild(opt);
+      });
+    }
+  }
+
+  // 綁定事件
+  regCitySelect.addEventListener("change", () => {
+    onCityChange(regCitySelect, regTownSelect, regLiSelect, regNeighborSelect);
+  });
+  regTownSelect.addEventListener("change", () => {
+    onTownChange(regCitySelect, regTownSelect, regLiSelect, regNeighborSelect);
+  });
+  regLiSelect.addEventListener("change", () => {
+    onLiChange(regCitySelect, regTownSelect, regLiSelect, regNeighborSelect);
+  });
+
+  mailCitySelect.addEventListener("change", () => {
+    onCityChange(mailCitySelect, mailTownSelect, mailLiSelect, mailNeighborSelect);
+  });
+  mailTownSelect.addEventListener("change", () => {
+    onTownChange(mailCitySelect, mailTownSelect, mailLiSelect, mailNeighborSelect);
+  });
+  mailLiSelect.addEventListener("change", () => {
+    onLiChange(mailCitySelect, mailTownSelect, mailLiSelect, mailNeighborSelect);
+  });
+
+  // 「通訊地址與戶籍地址相同」勾選時，同步資料且鎖定欄位
+  document.getElementById("chk_same_address").addEventListener("change", function () {
+    const checked = this.checked;
+    if (checked) {
+      // 同步戶籍地址欄位到通訊地址
+      mailCitySelect.value = regCitySelect.value;
+      // 觸發郵件地址鄉鎮更新
+      onCityChange(mailCitySelect, mailTownSelect, mailLiSelect, mailNeighborSelect);
+      mailTownSelect.value = regTownSelect.value;
+      onTownChange(mailCitySelect, mailTownSelect, mailLiSelect, mailNeighborSelect);
+      mailLiSelect.value = regLiSelect.value;
+      onLiChange(mailCitySelect, mailTownSelect, mailLiSelect, mailNeighborSelect);
+      mailNeighborSelect.value = regNeighborSelect.value;
+      document.getElementById("mail_road").value = document.getElementById("reg_road").value;
+
+      // 鎖定欄位
+      mailCitySelect.disabled = true;
+      mailTownSelect.disabled = true;
+      mailLiSelect.disabled = true;
+      mailNeighborSelect.disabled = true;
+      document.getElementById("mail_road").readOnly = true;
+    } else {
+      // 解除鎖定
+      mailCitySelect.disabled = false;
+      mailTownSelect.disabled = false;
+      mailLiSelect.disabled = false;
+      mailNeighborSelect.disabled = false;
+      document.getElementById("mail_road").readOnly = false;
+    }
+  });
+
+  // 當戶籍地址欄位改變時，如果「通訊地址與戶籍地址相同」勾選中，也同步更新
+  function watchRegAddressChange() {
+    if (document.getElementById("chk_same_address").checked) {
+      mailCitySelect.value = regCitySelect.value;
+      onCityChange(mailCitySelect, mailTownSelect, mailLiSelect, mailNeighborSelect);
+      mailTownSelect.value = regTownSelect.value;
+      onTownChange(mailCitySelect, mailTownSelect, mailLiSelect, mailNeighborSelect);
+      mailLiSelect.value = regLiSelect.value;
+      onLiChange(mailCitySelect, mailTownSelect, mailLiSelect, mailNeighborSelect);
+      mailNeighborSelect.value = regNeighborSelect.value;
+      document.getElementById("mail_road").value = document.getElementById("reg_road").value;
+    }
+  }
+  [regCitySelect, regTownSelect, regLiSelect, regNeighborSelect, document.getElementById("reg_road")].forEach(el => {
+    el.addEventListener("change", watchRegAddressChange);
+    el.addEventListener("input", watchRegAddressChange);
+  });
+
+  // 初始化
+  populateCityOptions();
+
+</script>
+
+</body>
+</html>
